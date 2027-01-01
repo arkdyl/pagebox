@@ -36,4 +36,36 @@
     var root = document.createElement('div');
     root.id = 'pagebox-root';
     document.body.appendChild(root);
+
+    root.style.cssText = [
+        'position:fixed',
+        'right:16px',
+        'bottom:16px',
+        'z-index:2147483647',
+        'width:340px',
+        'max-width:calc(100vw - 32px)',
+        'padding:12px 14px',
+        'background:#121417',
+        'color:#e6edf3',
+        'border:1px solid #2b313a',
+        'border-radius:8px',
+        'font:12px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace',
+        'box-shadow:0 10px 30px rgba(0,0,0,.45'
+    ].join(';');
+
+    var top = document.createElement('div');
+    top.style.cssText = 'display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;';
+
+    var title = document.createElement('strong');
+    title.textContent = 'pagebox';
+
+    var closeBtn = document.createElement('button');
+    closeBtn.type = 'button';
+    closeBtn.textContent = 'x';
+    closeBtn.style.cssText = 'background:none;border:1px solid #3a424d;color:#e6edf3;border-radius:4px;padding:0 6px;cursor:pointer;';
+    closeBtn.onclick = function() { root.remove(); };
+    
+    top.appendChild(title);
+    top.appendChild(closeBtn);
+    root.appendChild(top);
 }) ();

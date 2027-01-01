@@ -126,13 +126,12 @@
     };
     
     var controls = document.createElement('div');
-    controls.style.cssText = 'display:flex;gap;4px;';
+    controls.style.cssText = 'display:flex;gap:4px;';
     controls.appendChild(metaBtn);
     controls.appendChild(closeBtn);
 
     top.appendChild(title);
-    top.appendChild(metaBtn);
-    top.appendChild(closeBtn);
+    top.appendChild(controls);
     root.appendChild(top);
 
     function addRow(label, value) {

@@ -111,6 +111,13 @@
     addRow('links', String(info.links));
     addRow('imgs', String(info.images));
     addRow('load', info.loadTime);
+    addRow('lang', info.lang);
+    if (info.canonical && info.canonical !== info.cleanUrl) {
+        addRow('canonical', info.canonical);
+    }
+    if (info.description) {
+        addRow('desc', info.description);
+    }
 
     function copyText(text, btn, doneLabel) {
         var prev = btn.textContent;

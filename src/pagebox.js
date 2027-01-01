@@ -81,7 +81,7 @@
     var closeBtn = document.createElement('button');
     closeBtn.type = 'button';
     closeBtn.textContent = 'x';
-    closeBtn.style.cssText = 'background:none;border:1px solid #3a424d;color:#e6edf3;border-radius:4px;padding:0 6px;cursor:pointer;';
+    closeBtn.style.cssText = 'background:#e7e4dc;border:1px solid #18181b;color:#18181b;border-radius:2px;padding:0 6px;cursor:pointer;';
     closeBtn.onclick = function() { root.remove(); };
     
     top.appendChild(title);
@@ -93,7 +93,7 @@
         row.style.cssText = 'margin:4px 0;word-break:break-all;';
         var k = document.createElement('span');
         k.textContent = label + ': ';
-        k.style.color = '#8b949e';
+        k.style.color = '#52525b';
         var v = document.createElement('span');
         v.textContent = value;
         row.appendChild(k);
@@ -154,10 +154,12 @@
     var actions = document.createElement('div');
     actions.style.cssText = 'display:flex;gap:6px;margin-top:10px;';
 
+    var btnCss = 'flex:1;background:#e7e4dc;border:1px solid #18181b;color:#18181b;border-radius:2px;padding:4px 8px;cursor:pointer;font:inherit;';
+
     var copyUrlBtn = document.createElement('button');
     copyUrlBtn.type = 'button';
     copyUrlBtn.textContent = 'copy url';
-    copyUrlBtn.style.cssText = 'flex:1;background:#1c2128;border:1px solid #3a424d;color:#e6edf3;border-radius:4px;padding:4px 8px;cursor:pointer;font:inherit;';
+    copyUrlBtn.style.cssText = btnCss;
     copyUrlBtn.onclick = function() {
         copyText(info.cleanUrl, copyUrlBtn, 'copied');
     };
@@ -165,7 +167,7 @@
     var copyMdBtn = document.createElement('button');
     copyMdBtn.type = 'button';
     copyMdBtn.textContent = 'copy md';
-    copyMdBtn.style.cssText = 'flex:1;background:#1c2128;border:1px solid #3a424d;color:#e6edf3;border-radius:4px;padding:4px 8px;cursor:pointer;font:inherit;';
+    copyMdBtn.style.cssText = btnCss;
     copyMdBtn.onclick = function() {
         var safeTitle = info.title.replace(/[\[\]]/g, '');
         copyText('[' + safeTitle + '](' + info.cleanUrl + ')', copyMdBtn, 'copied');

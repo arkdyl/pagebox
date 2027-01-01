@@ -6,6 +6,9 @@
     }
 
     var lastStripped = 0;
+    var metaOpen = true;
+    var metaRows = [];
+
 
     function getCleanUrl() {
         try {
@@ -37,6 +40,15 @@
     var desc = descEl && descEl.content ? descEl.content.trim() : '';
     if (desc.length > 120) {
         desc = desc.slice(0, 117) + '...';
+    }
+
+    var host = location.host || '(local)';
+    var queryCount = 0;
+    try {
+        var currentUrl = new URL(info.cleanUrl);
+        queryCount = Array.from(currentUrl.searchParams.keys()).length;
+    } catch (err) {
+        queryCount = 0;
     }
 
     var info = {
@@ -83,6 +95,18 @@
     closeBtn.textContent = 'x';
     closeBtn.style.cssText = 'background:#e7e4dc;border:1px solid #18181b;color:#18181b;border-radius:2px;padding:0 6px;cursor:pointer;';
 
+    var metaBtn = document.createElement('button');
+    metaBtn.type = 'button';
+    metaBtn.textContent = 'meta';
+    metaBtn.style.cssText = 'background:#e7e4dc;border:1px solid #18181b;color:#18181b;border-radius:2px;padding:0 6px;margin-right:4px;cursor:pointer;font:inherit;';
+    metaBtn.oneclick = function () {
+        metaOpen = !metaOpen;
+        for (var i = 0; i < metaRows.length; i++) {
+            metaRows[i].style.display = metaOpen ? '' : 'none';
+        }
+        metaBtn.style.opacity = metaOpen ? '1' : '0.6';
+    };
+
     function onKeyDown(e) {
         if (e.key === 'Escape') {
             closePanel();
@@ -122,6 +146,25 @@
 
     if (info.stripped) {
         addRow('stripped', String(info.stripped));
+    }
+
+    addRow('host', host);
+    if (queryCount > 0) {
+        addRow('params', String(queryCount));
+    }
+
+    if (info.canonical && info.canonical !== info.cleanUrl) {
+        var canonRow = addRow('canonical', info.canonical);
+        if (canonRow) {
+            metaRows.push(canonRow);
+        }
+    }
+
+    if (info.description) {
+        var descRow = addRow('desc', info.description);
+        if (descRow) {
+            metaRows.push(descRow);
+        }
     }
 
     addRow('links', String(info.links));
@@ -187,6 +230,15 @@
     copyMdBtn.onclick = function() {
         var safeTitle = info.title.replace(/[\[\]]/g, '');
         copyText('[' + safeTitle + '](' + info.cleanUrl + ')', copyMdBtn, 'copied');
+    };
+
+    var copyInfoBtn = document.createElement('button');
+    copyInfoBtn.type = 'button';
+    copyInfoBtn.textContent = 'copy info';
+    copyInfoBtn.style.cssText = btnCss;
+    copyInfoBtn.onclick = function() {
+        var summary = info.title + '\n' + info.cleanUrl + '\nload: ' + info.loadTime;
+        copyText(summary, copyInfoBtn, 'copied');
     };
 
     actions.appendChild(copyUrlBtn);

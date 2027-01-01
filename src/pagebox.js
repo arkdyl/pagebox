@@ -58,18 +58,18 @@
 
     root.style.cssText = [
         'position:fixed',
-        'right:16px',
-        'bottom:16px',
+        'right:14px',
+        'bottom:14px',
         'z-index:2147483647',
-        'width:340px',
+        'width:330px',
         'max-width:calc(100vw - 32px)',
-        'padding:12px 14px',
-        'background:#121417',
-        'color:#e6edf3',
-        'border:1px solid #2b313a',
-        'border-radius:8px',
-        'font:12px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace',
-        'box-shadow:0 10px 30px rgba(0,0,0,.45)'
+        'padding:10px 14px',
+        'background:#f3f1eb',
+        'color:#18181b',
+        'border:1px solid #18181b',
+        'border-radius:2px',
+        'font:12px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif',
+        'box-shadow:0 4px 4px 0 #18181b'
     ].join(';');
 
     var top = document.createElement('div');

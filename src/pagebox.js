@@ -87,4 +87,37 @@
     addRow('links', String(info.links));
     addRow('imgs', String(info.images));
     addRow('load', info.loadTime);
+
+    function copyText(text, btn, doneLabel) {
+        var prev = btn.textContent;
+        function markDone() {
+            btn.textContent = doneLabel;
+            setTimeout(function() {
+                btn.textContent = prev;
+            }, 1200);
+        }
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(markDone, function() {
+                fallbackCopy(text, markDone);
+            });
+            return;
+        }
+        fallbackCopy(text, markDone);
+    }
+
+    function fallbackCopy(text, done) {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+            document.execCommand('copy');
+        } catch (e) {}
+        ta.remove();
+        done();
+    }
+
 }) ();

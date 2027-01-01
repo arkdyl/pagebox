@@ -50,7 +50,7 @@
         'border:1px solid #2b313a',
         'border-radius:8px',
         'font:12px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace',
-        'box-shadow:0 10px 30px rgba(0,0,0,.45'
+        'box-shadow:0 10px 30px rgba(0,0,0,.45)'
     ].join(';');
 
     var top = document.createElement('div');
@@ -68,4 +68,23 @@
     top.appendChild(title);
     top.appendChild(closeBtn);
     root.appendChild(top);
+
+    function addRow(label, value) {
+        var row = document.createElement('div');
+        row.style.cssText = 'margin:4px 0;word-break:break-all;';
+        var k = document.createElement('span');
+        k.textContent = label + ': ';
+        k.style.color = '#8b949e';
+        var v = document.createElement('span');
+        v.textContent = value;
+        row.appendChild(k);
+        row.appendChild(v);
+        root.appendChild(row);
+    }
+
+    addRow('title', info.title);
+    addRow('url', info.cleanUrl);
+    addRow('links', String(info.links));
+    addRow('imgs', String(info.images));
+    addRow('load', info.loadTime);
 }) ();

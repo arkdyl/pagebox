@@ -6,16 +6,20 @@
     }
 
     function getCleanUrl() {
-        var url = new URL(location.href);
-        var drop = ['fbclid', 'gclid', 'yclid', 'mc_eid', 'ref', 'ref_src'];
-        var keys = Array.from(url.searchParams.keys());
-        for (var i = 0; i < keys.length; i++) {
-            var k = keys[i];
-            if (k.indexOf('utm_') === 0 || drop.indexOf(k) !== -1) {
-                url.searchParams.delete(k);
+        try {
+            var url = new URL(location.href);
+            var drop = ['fbclid', 'gclid', 'yclid', 'mc_eid', 'ref', 'ref_src'];
+            var keys = Array.from(url.searchParams.keys());
+            for (var i = 0; i < keys.length; i++) {
+                var k = keys[i];
+                if (k.indexOf('utm_') === 0 || drop.indexOf(k) !== -1) {
+                    url.searchParams.delete(k);
+                }
             }
+            return url.toString();
+        } catch(err) {
+            return location.href;
         }
-        return url.toString();
     }
 
     function getLoadMs() {

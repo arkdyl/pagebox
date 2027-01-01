@@ -5,8 +5,11 @@
         return;
     }
 
+    var lastStripped = 0;
+
     function getCleanUrl() {
         try {
+            lastStripped = 0;
             var url = new URL(location.href);
             var drop = ['fbclid', 'gclid', 'yclid', 'mc_eid', 'ref', 'ref_src'];
             var keys = Array.from(url.searchParams.keys());
@@ -14,6 +17,7 @@
                 var k = keys[i];
                 if (k.indexOf('utm_') === 0 || drop.indexOf(k) !== -1) {
                     url.searchParams.delete(k);
+                    lastStripped += 1;
                 }
             }
             return url.toString();
@@ -31,6 +35,7 @@
     var info = {
         title: document.title || '(no title)',
         cleanUrl: getCleanUrl(),
+        stripped: lastStripped,
         links: document.querySelectorAll('a[href]').length,
         images: document.querySelectorAll('img').length,
         loadTime: getLoadMs()
@@ -88,6 +93,11 @@
 
     addRow('title', info.title);
     addRow('url', info.cleanUrl);
+
+    if (info.stripped) {
+        addRow('stripped', String(info.stripped));
+    }
+
     addRow('links', String(info.links));
     addRow('imgs', String(info.images));
     addRow('load', info.loadTime);

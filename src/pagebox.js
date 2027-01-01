@@ -120,4 +120,28 @@
         done();
     }
 
+    var actions = document.createElement('div');
+    actions.style.cssText = 'display:flex;gap:6px;margin-top:10px;';
+
+    var copyUrlBtn = document.createElement('button');
+    copyUrlBtn.type = 'button';
+    copyUrlBtn.textContent = 'copy url';
+    copyUrlBtn.style.cssText = 'flex:1;background:#1c2128;border:1px solid #3a424d;color:#e6edf3;border-radius:4px;padding:4px 8px;cursor:pointer;font:inherit;';
+    copyUrlBtn.onclick = function() {
+        copyText(info.cleanUrl, copyUrlBtn, 'copied');
+    };
+
+    var copyMdBtn = document.createElement('button');
+    copyMdBtn.type = 'button';
+    copyMdBtn.textContent = 'copy md';
+    copyMdBtn.style.cssText = 'flex:1;background:#1c2128;border:1px solid #3a424d;color:#e6edf3;border-radius:4px;padding:4px 8px;cursor:pointer;font:inherit;';
+    copyMdBtn.onclick = function() {
+        var safeTitle = info.title.replace(/[\[\]]/g, '');
+        copyText('[' + safeTitle + '](' + info.cleanUrl + ')', copyMdBtn, 'copied');
+    };
+
+    actions.appendChild(copyUrlBtn);
+    actions.appendChild(copyMdBtn);
+    root.appendChild(actions);
+
 }) ();

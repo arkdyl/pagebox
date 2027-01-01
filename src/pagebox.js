@@ -32,13 +32,23 @@
         return Math.round(nav.loadEventEnd - nav.startTime) + ' ms';
     }
 
+    var canonicalEl = document.querySelector('link[rel="canonical"]');
+    var descEl = document.querySelector('meta[name="description"]');
+    var desc = descEl && descEl.content ? descEl.content.trim() : '';
+    if (desc.length > 120) {
+        desc = desc.slice(0, 117) + '...';
+    }
+
     var info = {
         title: document.title || '(no title)',
         cleanUrl: getCleanUrl(),
         stripped: lastStripped,
         links: document.querySelectorAll('a[href]').length,
         images: document.querySelectorAll('img').length,
-        loadTime: getLoadMs()
+        loadTime: getLoadMs(),
+        lang: document.documentElement.lang || 'n/a',
+        canonical: canonicalEl && canonicalEl.href ? canonicalEl.href : '',
+        description: desc
     };
 
 

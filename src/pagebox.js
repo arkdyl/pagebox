@@ -45,7 +45,8 @@
     var host = location.host || '(local)';
     var queryCount = 0;
     try {
-        var currentUrl = new URL(info.cleanUrl);
+        var cleanedUrl = getCleanUrl();
+        var currentUrl = new URL(cleanedUrl);
         queryCount = Array.from(currentUrl.searchParams.keys()).length;
     } catch (err) {
         queryCount = 0;
@@ -99,7 +100,7 @@
     metaBtn.type = 'button';
     metaBtn.textContent = 'meta';
     metaBtn.style.cssText = 'background:#e7e4dc;border:1px solid #18181b;color:#18181b;border-radius:2px;padding:0 6px;margin-right:4px;cursor:pointer;font:inherit;';
-    metaBtn.oneclick = function () {
+    metaBtn.onclick = function () {
         metaOpen = !metaOpen;
         for (var i = 0; i < metaRows.length; i++) {
             metaRows[i].style.display = metaOpen ? '' : 'none';
@@ -114,8 +115,8 @@
     }
 
     function closePanel() {
-        document.removeEventListener('keydown'. onKeyDown);
-        root.remove
+        document.removeEventListener('keydown', onKeyDown);
+        root.remove();
     }
 
     document.addEventListener('keydown', onKeyDown);
@@ -124,7 +125,13 @@
         closePanel();
     };
     
+    var controls = document.createElement('div');
+    controls.style.cssText = 'display:flex;gap;4px;';
+    controls.appendChild(metaBtn);
+    controls.appendChild(closeBtn);
+
     top.appendChild(title);
+    top.appendChild(metaBtn);
     top.appendChild(closeBtn);
     root.appendChild(top);
 
@@ -139,6 +146,7 @@
         row.appendChild(k);
         row.appendChild(v);
         root.appendChild(row);
+        return row;
     }
 
     addRow('title', info.title);
@@ -171,12 +179,6 @@
     addRow('imgs', String(info.images));
     addRow('load', info.loadTime);
     addRow('lang', info.lang);
-    if (info.canonical && info.canonical !== info.cleanUrl) {
-        addRow('canonical', info.canonical);
-    }
-    if (info.description) {
-        addRow('desc', info.description);
-    }
 
     function copyText(text, btn, doneLabel) {
         var prev = btn.textContent;
@@ -243,6 +245,7 @@
 
     actions.appendChild(copyUrlBtn);
     actions.appendChild(copyMdBtn);
+    actions.appendChild(copyInfoBtn);
     root.appendChild(actions);
 
 }) ();

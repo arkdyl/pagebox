@@ -82,7 +82,23 @@
     closeBtn.type = 'button';
     closeBtn.textContent = 'x';
     closeBtn.style.cssText = 'background:#e7e4dc;border:1px solid #18181b;color:#18181b;border-radius:2px;padding:0 6px;cursor:pointer;';
-    closeBtn.onclick = function() { root.remove(); };
+
+    function onKeyDown(e) {
+        if (e.key === 'Escape') {
+            closePanel();
+        }
+    }
+
+    function closePanel() {
+        document.removeEventListener('keydown'. onKeyDown);
+        root.remove
+    }
+
+    document.addEventListener('keydown', onKeyDown);
+
+    closeBtn.onclick = function() {
+        closePanel();
+    };
     
     top.appendChild(title);
     top.appendChild(closeBtn);
